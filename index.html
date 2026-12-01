@@ -7,967 +7,839 @@
 <title>Pizzeria da Antony - Menù</title>
 
 <style>
-:root {
-    --nero: #080808;
-    --nero2: #141414;
-    --rosso: #c90024;
-    --rosso2: #a0001b;
-    --bianco: #ffffff;
-    --grigio: #bdbdbd;
-    --bordo: #333333;
+:root{
+  --nero:#171717;
+  --rosso:#b51f2b;
+  --bianco:#fff;
+  --grigio:#666;
+  --bordo:#ddd;
 }
 
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#eee;
+  color:var(--nero);
+  font-family:Georgia,"Times New Roman",serif;
 }
 
-html {
-    scroll-behavior: smooth;
+.toolbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--nero);
+  padding:12px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
 }
 
-body {
-    margin: 0;
-    background: var(--nero);
-    color: var(--bianco);
-    font-family: Georgia, "Times New Roman", serif;
+button,.file-button{
+  border:0;
+  border-radius:5px;
+  padding:9px 13px;
+  background:var(--rosso);
+  color:white;
+  font: bold 13px Arial,sans-serif;
+  cursor:pointer;
 }
 
-button,
-input,
-textarea,
-select {
-    font-family: Arial, sans-serif;
+button.dark{background:#444}
+button.light{background:#777}
+button.danger{background:#8c1821}
+
+.file-button input{display:none}
+
+.menu{
+  max-width:900px;
+  margin:20px auto;
+  padding:32px 38px;
+  background:white;
+  box-shadow:0 3px 20px #0002;
 }
 
-button {
-    cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+header{
+  text-align:center;
+  border-bottom:3px solid var(--rosso);
+  padding-bottom:18px;
+  margin-bottom:25px;
 }
 
-button:active {
-    transform: scale(0.98);
+.logo{
+  font: bold 13px Arial,sans-serif;
+  letter-spacing:6px;
+  color:var(--rosso);
 }
 
-/* HEADER */
-
-.header {
-    position: relative;
-    text-align: center;
-    padding: 45px 18px 35px;
-    background: radial-gradient(ellipse at center, #202020 0%, #101010 55%, #000000 100%);
-    border-bottom: 4px solid var(--rosso);
+h1{
+  font-size:42px;
+  letter-spacing:2px;
+  margin:7px 0;
 }
 
-.logo {
-    font-size: 13px;
-    letter-spacing: 7px;
-    color: var(--rosso);
-    font-family: Arial, sans-serif;
-    font-weight: bold;
-    text-transform: uppercase;
+.subtitle{
+  font-size:15px;
+  font-style:italic;
+  color:#555;
 }
 
-.header h1 {
-    margin: 15px 0 10px;
-    font-size: clamp(35px, 8vw, 65px);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: normal;
-    line-height: 1.1;
+.header-editor{
+  margin-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
 }
 
-.header h1 span {
-    color: var(--rosso);
+input,textarea,select{
+  width:100%;
+  min-width:0;
+  padding:7px;
+  border:1px solid #bbb;
+  border-radius:4px;
+  font:13px Arial,sans-serif;
 }
 
-.subtitle {
-    color: #e5e5e5;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    line-height: 1.7;
+.header-editor input{max-width:250px}
+
+.category{
+  margin:25px 0;
 }
 
-.header-line {
-    width: 75px;
-    height: 2px;
-    background: var(--rosso);
-    margin: 25px auto 0;
+.category-heading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #aaa;
+  padding-bottom:7px;
+  margin-bottom:12px;
 }
 
-/* TOOLBAR */
-
-.toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 9px;
-    padding: 20px 12px;
-    background: #101010;
-    border-bottom: 1px solid #333;
+.category-heading h2{
+  margin:0;
+  color:var(--rosso);
+  font-size:23px;
+  text-transform:uppercase;
+  letter-spacing:1px;
 }
 
-.btn {
-    border: 1px solid var(--rosso);
-    background: var(--rosso);
-    color: white;
-    padding: 12px 17px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-    border-radius: 2px;
+.category-heading .rule{flex:1}
+
+.product{
+  padding:10px 0;
+  border-bottom:1px dotted #bbb;
+  break-inside:avoid;
 }
 
-.btn:hover {
-    background: var(--rosso2);
+.product-top{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
 }
 
-.btn.dark {
-    background: #181818;
-    border-color: #555;
-    color: white;
+.product-name{
+  font-weight:bold;
+  font-size:18px;
+  flex:1;
 }
 
-.btn.dark:hover {
-    background: #303030;
-    border-color: var(--rosso);
+.product-price{
+  font-weight:bold;
+  font-size:18px;
+  white-space:nowrap;
+  color:var(--rosso);
 }
 
-.btn.small {
-    padding: 8px 11px;
-    font-size: 11px;
+.product-ingredients{
+  margin-top:4px;
+  font-size:14px;
+  line-height:1.4;
+  color:#555;
 }
 
-/* MENU */
-
-.menu {
-    max-width: 900px;
-    margin: auto;
-    padding: 30px 25px 55px;
+.product-allergens{
+  font:12px Arial,sans-serif;
+  margin-top:5px;
+  color:#333;
 }
 
-.category {
-    margin: 35px 0 45px;
-    break-inside: avoid;
+.editor-fields{
+  margin-top:9px;
+  padding:10px;
+  background:#f5f5f5;
+  border:1px solid #ddd;
+  border-radius:6px;
 }
 
-.category-title {
-    text-align: center;
-    margin-bottom: 25px;
-    padding: 0 0 17px;
-    border-bottom: 1px solid var(--rosso);
-    position: relative;
+.fields-grid{
+  display:grid;
+  grid-template-columns:1.4fr 2fr 100px;
+  gap:7px;
 }
 
-.category-title h2 {
-    margin: 0;
-    font-size: clamp(23px, 5vw, 32px);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    font-weight: normal;
-    color: white;
+.allergen-editor{
+  margin-top:9px;
+  font:12px Arial,sans-serif;
 }
 
-.category-title p {
-    color: #c9c9c9;
-    font-size: 13px;
-    margin: 10px 0 0;
-    font-style: italic;
-    letter-spacing: 0.5px;
+.allergen-editor summary{
+  cursor:pointer;
+  font-weight:bold;
+  padding:5px 0;
 }
 
-/* PIZZE */
-
-.item {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 18px 0;
-    border-bottom: 1px dotted #444;
-    break-inside: avoid;
+.allergen-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  margin-top:7px;
 }
 
-.item-main {
-    flex: 1;
-    min-width: 0;
+.allergen-option{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:4px;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:4px;
 }
 
-.item-name {
-    font-size: 19px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    line-height: 1.3;
-    color: white;
+.allergen-option input{
+  width:auto;
 }
 
-.item-description {
-    color: #d0d0d0;
-    font-size: 14px;
-    line-height: 1.65;
-    margin-top: 7px;
-    font-family: Georgia, "Times New Roman", serif;
+.product-buttons,.category-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:8px;
 }
 
-.item-price {
-    white-space: nowrap;
-    color: white;
-    font-size: 19px;
-    font-weight: bold;
-    padding-left: 8px;
-    letter-spacing: 0.5px;
+.small{
+  padding:6px 9px;
+  font-size:11px;
 }
 
-.item-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
+.category-buttons{
+  margin-top:12px;
 }
 
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    padding: 30px 18px;
-    border-top: 3px solid var(--rosso);
-    background: #101010;
-    color: #ddd;
-    font-size: 13px;
-    line-height: 1.8;
-    letter-spacing: 0.3px;
+.add-product{
+  text-align:center;
+  margin:12px 0;
 }
 
-.footer strong {
-    color: var(--rosso);
+.legend{
+  border-top:3px solid var(--rosso);
+  margin-top:30px;
+  padding-top:15px;
+  break-inside:avoid;
 }
 
-/* EDITOR */
-
-.editor {
-    max-width: 900px;
-    margin: 25px auto;
-    padding: 25px;
-    background: #151515;
-    border: 1px solid #333;
-    border-top: 4px solid var(--rosso);
-    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+.legend h2{
+  text-align:center;
+  color:var(--rosso);
+  font-size:22px;
+  margin:0 0 10px;
 }
 
-.editor h2 {
-    margin-top: 0;
-    text-align: center;
-    color: white;
-    font-size: 27px;
-    font-weight: normal;
-    letter-spacing: 1px;
+.legend-intro{
+  text-align:center;
+  font:12px Arial,sans-serif;
+  color:#555;
+  line-height:1.5;
+  margin-bottom:12px;
 }
 
-.editor h3 {
-    color: var(--rosso);
-    border-bottom: 1px solid #444;
-    padding-bottom: 10px;
-    margin-top: 28px;
-    font-size: 17px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+.legend-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px 15px;
 }
 
-.field {
-    margin: 15px 0;
+.legend-item{
+  font:12px Arial,sans-serif;
+  padding:5px 0;
+  border-bottom:1px dotted #ddd;
 }
 
-.field label {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    color: #ccc;
-    margin-bottom: 7px;
-    letter-spacing: 0.3px;
+.legend-item b{
+  color:var(--rosso);
+  display:inline-block;
+  width:25px;
 }
 
-.field input,
-.field textarea,
-.field select {
-    width: 100%;
-    padding: 12px;
-    background: #080808;
-    color: white;
-    border: 1px solid #444;
-    border-radius: 2px;
-    font-size: 14px;
-    outline: none;
+.footer{
+  margin-top:25px;
+  padding-top:12px;
+  border-top:1px solid #ccc;
+  text-align:center;
+  font:11px Arial,sans-serif;
+  line-height:1.5;
+  color:#666;
 }
 
-.field input:focus,
-.field textarea:focus,
-.field select:focus {
-    border-color: var(--rosso);
-    box-shadow: 0 0 0 1px var(--rosso);
+@media(max-width:600px){
+  .menu{
+    margin:0;
+    padding:22px 14px;
+  }
+
+  h1{font-size:32px}
+
+  .category-heading h2{font-size:19px}
+
+  .fields-grid{grid-template-columns:1fr}
+
+  .legend-grid{grid-template-columns:1fr}
+
+  .allergen-list{grid-template-columns:1fr}
 }
 
-.field textarea {
-    min-height: 85px;
-    resize: vertical;
+@page{
+  size:A4;
+  margin:12mm;
 }
 
-.editor-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 18px;
-}
+@media print{
+  body{
+    background:white;
+    color:#111;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
 
-.category-editor {
-    padding: 18px;
-    border: 1px solid #3b3b3b;
-    margin: 15px 0;
-    background: #101010;
-}
+  .toolbar,
+  .editor,
+  .editor-fields,
+  .product-buttons,
+  .category-buttons,
+  .add-product{
+    display:none!important;
+  }
 
-.hidden {
-    display: none !important;
-}
+  .menu{
+    max-width:none;
+    margin:0;
+    padding:0;
+    box-shadow:none;
+  }
 
-.notice {
-    text-align: center;
-    color: #aaa;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-    margin: 15px 0;
-    line-height: 1.6;
-}
+  header{
+    margin-bottom:15px;
+    padding-bottom:12px;
+  }
 
-/* MOBILE */
+  h1{font-size:30px}
 
-@media (max-width: 600px) {
-    .header {
-        padding: 35px 15px 28px;
-    }
+  .category{
+    margin:16px 0;
+  }
 
-    .header h1 {
-        letter-spacing: 1.5px;
-    }
+  .category-heading h2{font-size:17px}
 
-    .subtitle {
-        font-size: 11px;
-        letter-spacing: 1.5px;
-    }
+  .product{
+    padding:7px 0;
+  }
 
-    .menu {
-        padding: 18px 15px 35px;
-    }
+  .product-name,.product-price{font-size:14px}
 
-    .category {
-        margin: 28px 0 35px;
-    }
+  .product-ingredients{font-size:11px}
 
-    .category-title h2 {
-        letter-spacing: 2px;
-    }
+  .product-allergens{font-size:9px}
 
-    .item {
-        gap: 10px;
-        padding: 15px 0;
-    }
+  .legend h2{font-size:17px}
 
-    .item-name {
-        font-size: 16px;
-        letter-spacing: 0.4px;
-    }
+  .legend-item{font-size:9px}
 
-    .item-description {
-        font-size: 13px;
-        line-height: 1.55;
-    }
+  .legend-intro{font-size:9px}
 
-    .item-price {
-        font-size: 16px;
-    }
+  .category,
+  .product,
+  .legend,
+  header,
+  .footer{
+    break-inside:avoid;
+  }
 
-    .toolbar .btn {
-        flex: 1 1 40%;
-        padding: 12px 8px;
-    }
-
-    .editor {
-        margin: 15px 10px;
-        padding: 18px;
-    }
-
-    .category-editor {
-        padding: 13px;
-    }
-}
-
-/* STAMPA A4 */
-
-@page {
-    size: A4 portrait;
-    margin: 12mm;
-}
-
-@media print {
-    body {
-        background: white !important;
-        color: black !important;
-        font-size: 11pt;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .toolbar,
-    .editor,
-    .item-actions,
-    .notice {
-        display: none !important;
-    }
-
-    .header {
-        background: white !important;
-        color: black !important;
-        border-bottom: 2px solid #c90024;
-        padding: 8mm 0 6mm;
-    }
-
-    .header h1 {
-        color: black !important;
-        font-size: 29pt;
-        letter-spacing: 2px;
-    }
-
-    .header h1 span,
-    .logo {
-        color: #c90024 !important;
-    }
-
-    .subtitle {
-        color: #222 !important;
-        font-size: 9pt;
-    }
-
-    .header-line {
-        background: #c90024 !important;
-        margin-top: 5mm;
-    }
-
-    .menu {
-        max-width: none;
-        padding: 0;
-    }
-
-    .category {
-        margin: 7mm 0;
-        break-inside: avoid;
-    }
-
-    .category-title {
-        border-bottom: 1px solid #c90024;
-        margin-bottom: 5mm;
-        padding-bottom: 3mm;
-    }
-
-    .category-title h2 {
-        color: black !important;
-        font-size: 18pt;
-        letter-spacing: 1.5px;
-    }
-
-    .category-title p {
-        color: #333 !important;
-        font-size: 9pt;
-    }
-
-    .item {
-        border-bottom: 1px dotted #888;
-        padding: 3mm 0;
-        gap: 5mm;
-    }
-
-    .item-name,
-    .item-price {
-        color: black !important;
-        font-size: 11pt;
-    }
-
-    .item-description {
-        color: #222 !important;
-        font-size: 9pt;
-        line-height: 1.4;
-    }
-
-    .footer {
-        background: white !important;
-        color: black !important;
-        border-top: 2px solid #c90024;
-        padding: 6mm 0 0;
-        font-size: 9pt;
-    }
-
-    .footer strong {
-        color: #c90024 !important;
-    }
-
-    .item {
-        break-inside: avoid;
-    }
+  button{display:none!important}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="logo" id="logoText">Pizzeria</div>
-    <h1 id="restaurantTitle">Da <span>Antony</span></h1>
-    <div class="subtitle" id="restaurantSubtitle">
-        Tradizione · Passione · Qualità
-    </div>
-    <div class="header-line"></div>
+<nav class="toolbar">
+  <button onclick="toggleEditor()">Mostra/Nascondi modifiche</button>
+  <button onclick="addCategory()">＋ Aggiungi sezione</button>
+  <button onclick="exportBackup()">Esporta backup</button>
+
+  <label class="file-button">
+    Importa backup
+    <input type="file" accept=".json,application/json" onchange="importBackup(event)">
+  </label>
+
+  <button onclick="window.print()">Stampa menù A4</button>
+  <button class="dark" onclick="resetMenu()">Ripristina modello</button>
+</nav>
+
+<main class="menu">
+
+<header>
+  <div class="logo">PIZZERIA</div>
+  <h1 id="menuTitle">DA ANTONY</h1>
+  <div class="subtitle" id="menuSubtitle">Tradizione, passione e qualità</div>
+
+  <div class="header-editor editor">
+    <input id="titleInput" placeholder="Titolo del menù">
+    <input id="subtitleInput" placeholder="Sottotitolo">
+  </div>
 </header>
 
-<div class="toolbar">
-    <button class="btn" onclick="toggleEditor()">✎ Modifica menù</button>
-    <button class="btn" onclick="addItem()">＋ Aggiungi pizza</button>
-    <button class="btn dark" onclick="addCategory()">＋ Categoria</button>
-    <button class="btn dark" onclick="window.print()">🖨 Stampa A4</button>
-    <button class="btn dark" onclick="exportData()">Backup</button>
-    <button class="btn dark" onclick="document.getElementById('importFile').click()">Importa</button>
-    <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)">
+<div id="menuSections"></div>
+
+<section class="legend">
+  <h2>Legenda allergeni e intolleranze</h2>
+
+  <div class="legend-intro">
+    Gli allergeni indicati accanto ai prodotti sono riferiti agli ingredienti dichiarati.
+    Per informazioni dettagliate su allergie, intolleranze e possibili contaminazioni,
+    rivolgersi al personale.
+  </div>
+
+  <div class="legend-grid" id="legendGrid"></div>
+</section>
+
+<div class="footer">
+  Pizzeria da Antony<br>
+  In caso di allergie o intolleranze alimentari, informare il personale prima dell'ordine.
+  Le informazioni sugli allergeni sono disponibili su richiesta.
 </div>
 
-<div id="editor" class="editor hidden">
-    <h2>Personalizza il menù</h2>
-
-    <h3>Impostazioni pizzeria</h3>
-
-    <div class="field">
-        <label>Nome/logo superiore</label>
-        <input id="settingLogo" oninput="updateSettings()">
-    </div>
-
-    <div class="field">
-        <label>Nome pizzeria</label>
-        <input id="settingTitle" oninput="updateSettings()">
-    </div>
-
-    <div class="field">
-        <label>Sottotitolo</label>
-        <input id="settingSubtitle" oninput="updateSettings()">
-    </div>
-
-    <div class="field">
-        <label>Testo finale del menù</label>
-        <textarea id="settingFooter" oninput="updateSettings()"></textarea>
-    </div>
-
-    <h3>Categorie</h3>
-    <div id="categoryEditor"></div>
-
-    <div class="editor-actions">
-        <button class="btn" onclick="addCategory()">＋ Aggiungi categoria</button>
-        <button class="btn dark" onclick="toggleEditor()">Chiudi modifiche</button>
-    </div>
-
-    <p class="notice">Le modifiche vengono salvate automaticamente su questo dispositivo.</p>
-</div>
-
-<main class="menu" id="menu"></main>
-
-<footer class="footer" id="footer"></footer>
+</main>
 
 <script>
-const STORAGE_KEY = "antony_menu_elegante_v1";
+const STORAGE_KEY = "antony_menu_originale_v1";
 
-const defaultData = {
-    settings: {
-        logo: "Pizzeria",
-        title: "Da Antony",
-        subtitle: "Tradizione · Passione · Qualità",
-        footer: "Pizzeria da Antony · Grazie per averci scelto!"
-    },
-    categories: [
-        {
-            id: "cat1",
-            name: "Pizze classiche",
-            description: "I grandi classici della tradizione",
-            items: [
-                {
-                    id: "p1",
-                    name: "Margherita",
-                    description: "Pomodoro, mozzarella, basilico fresco, olio EVO",
-                    price: "6,00"
-                },
-                {
-                    id: "p2",
-                    name: "Marinara",
-                    description: "Pomodoro, aglio, origano, basilico fresco, olio EVO",
-                    price: "5,00"
-                },
-                {
-                    id: "p3",
-                    name: "Diavola",
-                    description: "Pomodoro, mozzarella, salame piccante, basilico fresco, olio EVO",
-                    price: "7,50"
-                }
-            ]
-        },
-        {
-            id: "cat2",
-            name: "Pizze speciali",
-            description: "Le nostre creazioni",
-            items: [
-                {
-                    id: "p4",
-                    name: "Antony",
-                    description: "Pomodoro, mozzarella, ingredienti speciali, basilico fresco, olio EVO",
-                    price: "10,00"
-                }
-            ]
-        }
-    ]
+const allergenData = [
+  ["1","Cereali contenenti glutine","🌾"],
+  ["2","Crostacei","🦐"],
+  ["3","Uova","🥚"],
+  ["4","Pesce","🐟"],
+  ["5","Arachidi","🥜"],
+  ["6","Soia","🫘"],
+  ["7","Latte e prodotti a base di latte","🥛"],
+  ["8","Frutta a guscio","🌰"],
+  ["9","Sedano","🥬"],
+  ["10","Senape","🟡"],
+  ["11","Semi di sesamo","⚪"],
+  ["12","Anidride solforosa e solfiti","🍇"],
+  ["13","Lupini","🌱"],
+  ["14","Molluschi","🐚"]
+];
+
+function product(name="",ingredients="",price="",allergens=[]){
+  return {
+    id:Date.now()+Math.random(),
+    name,
+    ingredients,
+    price,
+    allergens
+  };
+}
+
+function category(name,items=[]){
+  return {
+    id:Date.now()+Math.random(),
+    name,
+    items
+  };
+}
+
+const pizzaBase = "Basilico fresco, olio EVO";
+
+const originalModel = {
+  title:"DA ANTONY",
+  subtitle:"Tradizione, passione e qualità",
+  categories:[
+    category("Antipasti",[
+      product("","","",[])
+    ]),
+    category("Specialità Fritti Artigianali",[
+      product("","","",[])
+    ]),
+    category("Pizze Classiche",[
+      product("Margherita","Pomodoro, fiordilatte, "+pizzaBase,"",[1,7]),
+      product("Diavola","Pomodoro, fiordilatte, salame piccante, "+pizzaBase,"",[1,7]),
+      product("Marinara","Pomodoro, aglio, origano, "+pizzaBase,"",[1]),
+      product("Capricciosa","Pomodoro, fiordilatte, prosciutto cotto, funghi, carciofi, "+pizzaBase,"",[1,7]),
+      product("Bufalina","Pomodoro, mozzarella di bufala, "+pizzaBase,"",[1,7]),
+      ...Array.from({length:12},()=>product("",pizzaBase,"",[]))
+    ]),
+    category("Pizze Speciali Antony",[
+      product("","Ingredienti da definire, "+pizzaBase,"",[])
+    ]),
+    category("Primi Piatti",[
+      product("","","",[])
+    ]),
+    category("Secondi Piatti",[
+      product("","","",[])
+    ]),
+    category("Le Nostre Insalatone",[
+      product("","","",[])
+    ])
+  ]
 };
 
-let data = loadData();
+let data;
+let editing=true;
 
-function loadData() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-            const parsed = JSON.parse(saved);
+function clone(obj){
+  return JSON.parse(JSON.stringify(obj));
+}
 
-            if (parsed && parsed.settings && Array.isArray(parsed.categories)) {
-                parsed.categories.forEach(category => {
-                    if (!Array.isArray(category.items)) category.items = [];
-                    category.items.forEach(item => {
-                        if (typeof item.description !== "string") item.description = "";
-                        if (typeof item.price !== "string") item.price = "";
-                    });
-                });
-                return parsed;
-            }
-        }
-    } catch (error) {
-        console.error("Errore nel caricamento:", error);
+function loadData(){
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(parsed && Array.isArray(parsed.categories)) return parsed;
     }
-
-    return structuredClone(defaultData);
+  }catch(e){}
+  return clone(originalModel);
 }
 
-function saveData() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+data=loadData();
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(e){
+    alert("Non è stato possibile salvare nel browser. Esporta un backup.");
+  }
 }
 
-function escapeHTML(value) {
-    return String(value ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
 }
 
-function createId() {
-    return "id_" + Date.now() + "_" + Math.random().toString(16).slice(2);
+function renderHeader(){
+  document.getElementById("menuTitle").textContent=data.title||"";
+  document.getElementById("menuSubtitle").textContent=data.subtitle||"";
+  document.getElementById("titleInput").value=data.title||"";
+  document.getElementById("subtitleInput").value=data.subtitle||"";
 }
 
-function render() {
-    renderHeader();
-    renderMenu();
-    renderFooter();
-    renderCategoryEditor();
+document.getElementById("titleInput").addEventListener("input",function(){
+  data.title=this.value;
+  document.getElementById("menuTitle").textContent=this.value;
+  saveData();
+});
+
+document.getElementById("subtitleInput").addEventListener("input",function(){
+  data.subtitle=this.value;
+  document.getElementById("menuSubtitle").textContent=this.value;
+  saveData();
+});
+
+function renderLegend(){
+  document.getElementById("legendGrid").innerHTML=allergenData.map(a=>`
+    <div class="legend-item">
+      <b>${a[0]}</b> ${a[2]} ${escapeHTML(a[1])}
+    </div>
+  `).join("");
 }
 
-function renderHeader() {
-    document.getElementById("logoText").textContent = data.settings.logo;
-    document.getElementById("restaurantTitle").textContent = data.settings.title;
-    document.getElementById("restaurantSubtitle").textContent = data.settings.subtitle;
+function render(){
+  renderHeader();
+  renderLegend();
 
-    document.getElementById("settingLogo").value = data.settings.logo;
-    document.getElementById("settingTitle").value = data.settings.title;
-    document.getElementById("settingSubtitle").value = data.settings.subtitle;
-    document.getElementById("settingFooter").value = data.settings.footer;
+  const root=document.getElementById("menuSections");
+
+  root.innerHTML=data.categories.map((cat,ci)=>`
+    <section class="category">
+      <div class="category-heading">
+        <h2>${escapeHTML(cat.name)}</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div>
+        ${cat.items.map((item,ii)=>renderProduct(item,ci,ii)).join("")}
+      </div>
+
+      <div class="category-buttons editor">
+        <button class="small" onclick="addProduct(${ci})">＋ Aggiungi prodotto</button>
+        ${isPizzaCategory(cat.name)?`
+          <button class="small" onclick="addPizza(${ci})">＋ Aggiungi Pizza</button>
+        `:""}
+        <button class="small dark" onclick="renameCategory(${ci})">Rinomina sezione</button>
+        <button class="small dark" onclick="moveCategory(${ci},-1)">↑</button>
+        <button class="small dark" onclick="moveCategory(${ci},1)">↓</button>
+        <button class="small danger" onclick="deleteCategory(${ci})">Elimina sezione</button>
+      </div>
+    </section>
+  `).join("");
+
+  document.querySelectorAll(".editor").forEach(el=>{
+    el.style.display=editing?"":"none";
+  });
 }
 
-function renderMenu() {
-    const menu = document.getElementById("menu");
-    menu.innerHTML = "";
-
-    data.categories.forEach(category => {
-        const section = document.createElement("section");
-        section.className = "category";
-
-        let itemsHTML = "";
-
-        category.items.forEach(item => {
-            itemsHTML += `
-                <div class="item">
-                    <div class="item-main">
-                        <div class="item-name">${escapeHTML(item.name)}</div>
-                        <div class="item-description">${escapeHTML(item.description)}</div>
-                        <div class="item-actions">
-                            <button class="btn small dark" onclick="editItem('${item.id}')">Modifica</button>
-                            <button class="btn small dark" onclick="duplicateItem('${item.id}')">Duplica</button>
-                            <button class="btn small dark" onclick="deleteItem('${item.id}')">Elimina</button>
-                        </div>
-                    </div>
-                    <div class="item-price">${item.price ? "€ " + escapeHTML(item.price) : ""}</div>
-                </div>
-            `;
-        });
-
-        section.innerHTML = `
-            <div class="category-title">
-                <h2>${escapeHTML(category.name)}</h2>
-                ${category.description ? `<p>${escapeHTML(category.description)}</p>` : ""}
-            </div>
-            ${itemsHTML || '<p style="text-align:center;color:#aaa">Nessuna pizza inserita.</p>'}
-        `;
-
-        menu.appendChild(section);
-    });
+function isPizzaCategory(name){
+  return /pizze classiche|pizze speciali/i.test(name||"");
 }
 
-function renderFooter() {
-    document.getElementById("footer").innerHTML =
-        escapeHTML(data.settings.footer).replace(/\n/g, "<br>");
+function renderProduct(item,ci,ii){
+  const selected=item.allergens||[];
+
+  return `
+    <article class="product">
+      <div class="product-top">
+        <div class="product-name">${escapeHTML(item.name)}</div>
+        <div class="product-price">
+          ${item.price!==""&&item.price!=null?escapeHTML(item.price)+" €":""}
+        </div>
+      </div>
+
+      <div class="product-ingredients">${escapeHTML(item.ingredients||"")}</div>
+
+      ${selected.length?`
+        <div class="product-allergens">
+          Allergeni: ${selected.slice().sort((a,b)=>a-b).join(", ")}
+        </div>
+      `:""}
+
+      <div class="editor-fields editor">
+        <div class="fields-grid">
+          <input
+            aria-label="Nome prodotto"
+            placeholder="Nome prodotto"
+            value="${escapeHTML(item.name)}"
+            oninput="updateProduct(${ci},${ii},'name',this.value)">
+
+          <textarea
+            aria-label="Ingredienti"
+            placeholder="Ingredienti"
+            oninput="updateProduct(${ci},${ii},'ingredients',this.value)">${escapeHTML(item.ingredients||"")}</textarea>
+
+          <input
+            aria-label="Prezzo"
+            inputmode="decimal"
+            placeholder="Prezzo €"
+            value="${escapeHTML(item.price??"")}"
+            oninput="updateProduct(${ci},${ii},'price',this.value)">
+        </div>
+
+        <details class="allergen-editor">
+          <summary>Seleziona allergeni (clicca per aprire)</summary>
+          <div class="allergen-list">
+            ${allergenData.map(a=>`
+              <label class="allergen-option">
+                <input type="checkbox"
+                  ${selected.includes(Number(a[0]))?"checked":""}
+                  onchange="toggleAllergen(${ci},${ii},${a[0]},this.checked)">
+                <span>${a[0]} ${a[2]} ${escapeHTML(a[1])}</span>
+              </label>
+            `).join("")}
+          </div>
+        </details>
+
+        <div class="product-buttons">
+          <button class="small dark" onclick="duplicateProduct(${ci},${ii})">Duplica</button>
+          <button class="small danger" onclick="deleteProduct(${ci},${ii})">Elimina</button>
+        </div>
+      </div>
+    </article>
+  `;
 }
 
-function toggleEditor() {
-    document.getElementById("editor").classList.toggle("hidden");
-    render();
+function updateProduct(ci,ii,key,value){
+  data.categories[ci].items[ii][key]=value;
+
+  const productElement=document
+    .querySelectorAll(".category")[ci]
+    ?.querySelectorAll(".product")[ii];
+
+  if(!productElement)return;
+
+  if(key==="name"){
+    productElement.querySelector(".product-name").textContent=value;
+  }
+
+  if(key==="ingredients"){
+    productElement.querySelector(".product-ingredients").textContent=value;
+  }
+
+  if(key==="price"){
+    productElement.querySelector(".product-price").textContent=
+      value!==""?value+" €":"";
+  }
+
+  saveData();
 }
 
-function updateSettings() {
-    data.settings.logo = document.getElementById("settingLogo").value;
-    data.settings.title = document.getElementById("settingTitle").value;
-    data.settings.subtitle = document.getElementById("settingSubtitle").value;
-    data.settings.footer = document.getElementById("settingFooter").value;
+function toggleAllergen(ci,ii,number,checked){
+  const item=data.categories[ci].items[ii];
 
-    saveData();
-    renderHeader();
-    renderFooter();
-}
+  item.allergens=item.allergens||[];
 
-function addItem() {
-    if (data.categories.length === 0) {
-        alert("Prima aggiungi una categoria.");
-        return;
+  if(checked){
+    if(!item.allergens.includes(Number(number))){
+      item.allergens.push(Number(number));
     }
+  }else{
+    item.allergens=item.allergens.filter(n=>n!==Number(number));
+  }
 
-    const categoryNames = data.categories.map((cat, i) => `${i + 1}. ${cat.name}`).join("\n");
-    const choice = prompt("In quale categoria vuoi aggiungere la pizza?\n" + categoryNames, "1");
+  saveData();
+  render();
+}
 
-    if (choice === null) return;
+function addProduct(ci){
+  data.categories[ci].items.push(product("","","",[]));
+  saveData();
+  render();
+}
 
-    const index = Number(choice) - 1;
-    if (!data.categories[index]) {
-        alert("Categoria non valida.");
-        return;
+function addPizza(ci){
+  data.categories[ci].items.push(
+    product("",pizzaBase,"",[])
+  );
+  saveData();
+  render();
+}
+
+function duplicateProduct(ci,ii){
+  const copy=clone(data.categories[ci].items[ii]);
+  copy.id=Date.now()+Math.random();
+
+  data.categories[ci].items.splice(ii+1,0,copy);
+
+  saveData();
+  render();
+}
+
+function deleteProduct(ci,ii){
+  if(!confirm("Vuoi eliminare questo prodotto?"))return;
+
+  data.categories[ci].items.splice(ii,1);
+
+  saveData();
+  render();
+}
+
+function addCategory(){
+  const name=prompt("Nome della nuova sezione:");
+
+  if(!name||!name.trim())return;
+
+  data.categories.push(category(name.trim(),[]));
+
+  saveData();
+  render();
+}
+
+function renameCategory(ci){
+  const name=prompt("Nuovo nome della sezione:",data.categories[ci].name);
+
+  if(!name||!name.trim())return;
+
+  data.categories[ci].name=name.trim();
+
+  saveData();
+  render();
+}
+
+function deleteCategory(ci){
+  if(!confirm("Eliminare questa sezione e tutti i suoi prodotti?"))return;
+
+  data.categories.splice(ci,1);
+
+  saveData();
+  render();
+}
+
+function moveCategory(ci,direction){
+  const next=ci+direction;
+
+  if(next<0||next>=data.categories.length)return;
+
+  const temp=data.categories[ci];
+  data.categories[ci]=data.categories[next];
+  data.categories[next]=temp;
+
+  saveData();
+  render();
+}
+
+function toggleEditor(){
+  editing=!editing;
+  render();
+}
+
+function exportBackup(){
+  const blob=new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="backup-menu-pizzeria-antony.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event){
+  const file=event.target.files[0];
+  if(!file)return;
+
+  const reader=new FileReader();
+
+  reader.onload=function(){
+    try{
+      const imported=JSON.parse(reader.result);
+
+      if(!imported||!Array.isArray(imported.categories)){
+        throw new Error("Formato non valido");
+      }
+
+      data=imported;
+      saveData();
+      render();
+
+      alert("Backup importato correttamente!");
+    }catch(e){
+      alert("Il file selezionato non è un backup valido.");
     }
+  };
 
-    /*
-      Basilico e olio EVO sono preinseriti solo alla creazione.
-      L'utente può cancellarli e non verranno reinseriti durante la modifica.
-    */
-    const item = {
-        id: createId(),
-        name: "Nuova pizza",
-        description: "Basilico fresco, olio EVO",
-        price: ""
-    };
-
-    data.categories[index].items.push(item);
-    saveData();
-    render();
-    editItem(item.id);
+  reader.readAsText(file);
+  event.target.value="";
 }
 
-function findItem(itemId) {
-    for (const category of data.categories) {
-        const item = category.items.find(entry => entry.id === itemId);
-        if (item) return { category, item };
-    }
-    return null;
-}
+function resetMenu(){
+  if(!confirm("Ripristinare il modello iniziale? Le modifiche attuali saranno sostituite."))return;
 
-function editItem(itemId) {
-    const found = findItem(itemId);
-    if (!found) return;
-
-    const { item } = found;
-
-    const name = prompt("Nome della pizza:", item.name);
-    if (name === null) return;
-
-    const description = prompt("Ingredienti (puoi cancellare basilico o olio EVO):", item.description);
-    if (description === null) return;
-
-    const price = prompt("Prezzo (esempio 8,50):", item.price);
-    if (price === null) return;
-
-    item.name = name.trim() || "Pizza senza nome";
-    item.description = description.trim();
-    item.price = price.trim().replace("€", "").trim();
-
-    saveData();
-    render();
-}
-
-function duplicateItem(itemId) {
-    const found = findItem(itemId);
-    if (!found) return;
-
-    const copy = {
-        id: createId(),
-        name: found.item.name + " (copia)",
-        description: found.item.description,
-        price: found.item.price
-    };
-
-    found.category.items.push(copy);
-    saveData();
-    render();
-}
-
-function deleteItem(itemId) {
-    if (!confirm("Vuoi eliminare questa pizza?")) return;
-
-    data.categories.forEach(category => {
-        category.items = category.items.filter(item => item.id !== itemId);
-    });
-
-    saveData();
-    render();
-}
-
-function addCategory() {
-    const name = prompt("Nome della nuova categoria:");
-    if (name === null || !name.trim()) return;
-
-    data.categories.push({
-        id: createId(),
-        name: name.trim(),
-        description: "",
-        items: []
-    });
-
-    saveData();
-    render();
-}
-
-function renderCategoryEditor() {
-    const container = document.getElementById("categoryEditor");
-    container.innerHTML = "";
-
-    data.categories.forEach((category, index) => {
-        const div = document.createElement("div");
-        div.className = "category-editor";
-
-        div.innerHTML = `
-            <div class="field">
-                <label>Nome categoria</label>
-                <input value="${escapeHTML(category.name)}"
-                    onchange="updateCategory('${category.id}', 'name', this.value)">
-            </div>
-            <div class="field">
-                <label>Descrizione categoria</label>
-                <input value="${escapeHTML(category.description || "")}"
-                    onchange="updateCategory('${category.id}', 'description', this.value)">
-            </div>
-            <div class="editor-actions">
-                <button class="btn small dark" onclick="moveCategory('${category.id}', -1)">↑</button>
-                <button class="btn small dark" onclick="moveCategory('${category.id}', 1)">↓</button>
-                <button class="btn small dark" onclick="deleteCategory('${category.id}')">Elimina categoria</button>
-            </div>
-        `;
-
-        container.appendChild(div);
-    });
-}
-
-function updateCategory(categoryId, field, value) {
-    const category = data.categories.find(cat => cat.id === categoryId);
-    if (!category) return;
-
-    category[field] = value;
-    saveData();
-    renderMenu();
-}
-
-function moveCategory(categoryId, direction) {
-    const index = data.categories.findIndex(cat => cat.id === categoryId);
-    const newIndex = index + direction;
-
-    if (index < 0 || newIndex < 0 || newIndex >= data.categories.length) return;
-
-    const temp = data.categories[index];
-    data.categories[index] = data.categories[newIndex];
-    data.categories[newIndex] = temp;
-
-    saveData();
-    render();
-}
-
-function deleteCategory(categoryId) {
-    if (!confirm("Eliminare questa categoria e tutte le sue pizze?")) return;
-
-    data.categories = data.categories.filter(cat => cat.id !== categoryId);
-    saveData();
-    render();
-}
-
-function exportData() {
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-        type: "application/json"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "backup-menu-antony.json";
-    link.click();
-    URL.revokeObjectURL(url);
-}
-
-function importData(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function() {
-        try {
-            const imported = JSON.parse(reader.result);
-
-            if (!imported.settings || !Array.isArray(imported.categories)) {
-                throw new Error("Formato non valido");
-            }
-
-            data = imported;
-
-            data.categories.forEach(category => {
-                if (!Array.isArray(category.items)) category.items = [];
-                category.items.forEach(item => {
-                    if (typeof item.description !== "string") item.description = "";
-                    if (typeof item.price !== "string") item.price = String(item.price || "");
-                });
-            });
-
-            saveData();
-            render();
-            alert("Backup importato correttamente!");
-        } catch (error) {
-            alert("Il file selezionato non è un backup valido.");
-        }
-    };
-
-    reader.readAsText(file);
-    event.target.value = "";
+  data=clone(originalModel);
+  saveData();
+  render();
 }
 
 render();
+saveData();
 </script>
 
 </body>
